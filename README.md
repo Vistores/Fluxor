@@ -10,6 +10,8 @@
 
 ## Pick a starting point
 
+![Seven built-in cursor effects in motion, shown as four compositions](docs/screenshots/Fluxor-built-in.gif)
+
 | Effect | What it draws |
 | :--- | :--- |
 | Silk | A soft ribbon with overlapping strands |
@@ -42,6 +44,12 @@ Try **Presentation** for click feedback, **Polar Night** for a cool trail, or **
 ## Extend Fluxor
 
 The base download contains **seven effects and no external plugins**. Export one layer as a `.fluxorpack` to share a preset with its assets. A pack depends on the corresponding renderer. For custom drawing, implement [IFluxorPlugin and IEffect](Fluxor.Core/Contract.cs) against Fluxor.Core 0.3 and import the DLL. Only import DLLs you trust: they run inside the application.
+
+### Optional plugin showcase
+
+**Preview only.** Cinnabar, Sakura, Prism Rake, Solar Orbit and Spark Ribbon are separate experiments. Neither their source nor their DLLs are included in this release.
+
+![Separate plugin demos: ink, petals, rainbow strands and an orbit](docs/screenshots/Fluxor-add-ons.gif)
 
 ## Build and verify
 
