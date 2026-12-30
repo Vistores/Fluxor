@@ -1,154 +1,66 @@
-# Fluxor
+![Fluxor: cursor effects for Windows](docs/screenshots/fluxor-logo-banner.png)
 
-Fluxor is a Windows desktop app for real-time cursor effects. It lets users apply built-in visual profiles, tune cursor glow and trails, import custom DLL plugins, and share finished profiles as portable `.fluxorprofile` archives.
+# Fluxor 0.3.0
 
-[Fluxor on itch.io](https://dokzya.itch.io/fluxor)
+**Layer cursor trails, light and click effects on Windows.** Try a motion in Studio, compare it with your current setup and apply it when it feels right.
 
-[Download Fluxor v0.1.2](https://github.com/Vistores/Fluxor/releases/tag/v0.1.2)
+[**Download for Windows x64**](https://github.com/Vistores/Fluxor/releases/download/v0.3.0/Fluxor-Setup-v0.3.0.exe) · [Portable ZIP](https://github.com/Vistores/Fluxor/releases/download/v0.3.0/Fluxor-v0.3.0-win-x64.zip) · [itch.io](https://dokzya.itch.io/fluxor) · [Release notes](https://github.com/Vistores/Fluxor/releases/tag/v0.3.0)
 
-![Fluxor logo banner](docs/screenshots/fluxor-logo-banner.png)
+![Seven stock effects and the live Silk preview](docs/screenshots/library.png)
 
-## Overview
+## Pick a starting point
 
-Fluxor is built around a simple idea: cursor effects should be easy to use, but still open enough for custom rendering logic. Users can start with built-in profiles, adjust parameters live, save their own variants, export profiles, and recover safely if an external plugin breaks.
+| Effect | What it draws |
+| :--- | :--- |
+| Silk | A soft ribbon with overlapping strands |
+| Frost | A fine trail that sheds ice crystals |
+| Brush Trail | A broad stroke with bristled edges |
+| Basic | A clean line with an adjustable taper |
+| Firefly | Glowing particles that drift behind the pointer |
+| Glow | A pool of light around the pointer |
+| Ripple | Expanding rings on click |
 
-![Main Fluxor window](docs/screenshots/main-window.png)
+## Compare the same gesture
 
-## Built-in Profiles
+Open **Studio**, add a layer and change its color, size or fade time. Move your cursor over the preview to draw, or record a gesture inside the canvas and replay it. **A/B** shows the applied profile on the left and your draft on the right. **Apply** updates the desktop.
 
-Fluxor includes a small curated set of built-in cursor profiles:
+![Original and edited Silk trails on the same path](docs/screenshots/studio.png)
 
-- `Minimal Suite` - clean trail and glow for everyday use.
-- `Neon Suite` - brighter cyan feedback with a sharper visual feel.
-- `Frost Halo` - icy halo accents and colder motion.
-- `Matrix Cascade` - digital glyph-style cursor trace.
-- `Tap Cross` - click-focused cross accent.
-- `Critical Spike` - sharper tap burst with spike-like feedback.
+## Switch profiles by app
 
-![Built-in profile showcase](docs/screenshots/profiles-showcase.jpg)
+Try **Presentation** for click feedback, **Polar Night** for a cool trail, or **Ember** for sparks over a warm brush stroke. Use **Eco** for a simple 30 FPS target. Each profile can have its own display, target frame rate and application rule.
 
-## Profile Workflow
+![Five starting profiles and display settings](docs/screenshots/profiles.png)
 
-Profiles can be edited and reused without rebuilding effects from scratch. Fluxor supports:
+## Install or upgrade
 
-- saving the current setup as a separate profile
-- duplicating existing profiles
-- renaming saved or imported profiles
-- editing profile descriptions
-- exporting a complete profile as a `.fluxorprofile`
-- importing shared profile archives with preview and conflict handling
+- **Windows x64:** run the installer, or extract the entire ZIP and open `Studio\Fluxor.App.exe`. Both downloads include the .NET 10 desktop runtime. Choose just one.
+- **Upgrading:** exit any running copy from the tray first. Version 0.3 uses its own settings under `%LOCALAPPDATA%\Fluxor\v0.3.0`. Keep your earlier profiles; this release does not convert legacy `.fluxorprofile` archives or load older plugin APIs.
+- **Languages:** English and Ukrainian. Closing the window keeps the effects running in the system tray. Choose **Exit** to stop Fluxor.
+- **Overlays:** a hidden system pointer suppresses drawing. Exclusive fullscreen and mixed-DPI setups can behave differently. Frame rates are targets, not guarantees.
 
-![Save profile window](docs/screenshots/save-profile-window.png)
+## Extend Fluxor
 
-![Archive preview window](docs/screenshots/archive-preview-window.png)
+The base download contains **seven effects and no external plugins**. Export one layer as a `.fluxorpack` to share a preset with its assets. A pack depends on the corresponding renderer. For custom drawing, implement [IFluxorPlugin and IEffect](Fluxor.Core/Contract.cs) against Fluxor.Core 0.3 and import the DLL. Only import DLLs you trust: they run inside the application.
 
-## Plugin System
+## Build and verify
 
-Fluxor supports DLL-only plugins. A plugin implements `ICursorEffectPlugin`, exposes metadata and editable parameters from code, and receives runtime context through `PluginRenderContext`.
-
-Plugin runtime context can include:
-
-- cursor position
-- raw screen cursor position
-- cursor visibility
-- cursor visual snapshot
-- backdrop sample
-- frame delta time
-
-Included plugin samples:
-
-- `Fluxor.PluginCursorFlameContour`
-- `Fluxor.PluginVelvetVoid`
-- `Fluxor.PluginFireflySwarm`
-- `Fluxor.PluginRetroTrace`
-![Import plugin window](docs/screenshots/import-plugin-window.png)
-
-## Diagnostics and Recovery
-
-Fluxor includes diagnostics for external plugins. It can show runtime status, assembly path, entry type, context state, warnings, and next steps. If a plugin is missing or broken, the app can switch back to a safe built-in profile instead of leaving the user stuck.
-
-![Plugin diagnostics](docs/screenshots/plugin-diagnostics-window.png)
-
-## Settings and Tools
-
-The app includes settings for startup behavior, language selection, plugin tools, and profile authoring helpers.
-
-![Settings window](docs/screenshots/settings-window.png)
-
-![Plugin authoring guide](docs/screenshots/plugin-authoring-guide-window.png)
-
-![Color picker](docs/screenshots/color-picker-window.png)
-
-## Technologies
-
-- C# and .NET 9
-- WPF desktop UI
-- Win32 interop for cursor, overlay, and monitor behavior
-- Inno Setup for installer packaging
-- DLL-based plugin architecture
-- GitHub CLI for repository publishing workflow
-- Python and WPF helper tooling for screenshot capture and documentation assets
-
-## Project Structure
-
-- `CursorFX.App` - WPF application UI and view models.
-- `CursorFX.Core` - shared models, plugin interfaces, profile definitions, and app settings.
-- `CursorFX.Effects` - built-in effect runtime.
-- `CursorFX.Platform` - platform services and Win32 interop.
-- `CursorFX.Rendering` - overlay window and render loop.
-- `Plugins` - sample DLL plugin projects.
-- `Installer` - Inno Setup packaging script and runtime prerequisite.
-- `docs` - release notes, smoke checklist, and screenshots.
-- `tools` - screenshot capture utilities.
-
-## Build
-
-Build the app:
+Windows, .NET 10 SDK and PowerShell 7. Packaging also requires Inno Setup 6.
 
 ```powershell
-dotnet build .\CursorFX.App\CursorFX.App.csproj -m:1 -v minimal
+./Build.ps1
+dotnet run --project Fluxor.App -c Release
 ```
 
-Run the debug build:
+The build runs the WPF smoke tests in a temporary profile. Use `./Build.ps1 -Package` in a clean checkout for the self-contained installer, ZIP and SHA-256 checksums in `artifacts/release`. Run `dotnet run --project Fluxor.QA -c Release -- --bench` for local timing measurements.
 
-```powershell
-.\CursorFX.App\bin\Debug\net9.0-windows\Fluxor.exe
-```
+| Project | Responsibility |
+| :--- | :--- |
+| [Fluxor.App](Fluxor.App) | WPF library, editor, profiles, import and persistence |
+| [Fluxor.Core](Fluxor.Core) | Plugin contracts, cursor history and stroke geometry |
+| [Fluxor.Effects](Fluxor.Effects) | Built-in effects |
+| [Fluxor.Rendering](Fluxor.Rendering) | Per-monitor overlays and frame scheduling |
+| [Fluxor.Platform](Fluxor.Platform) | Windows cursor input and display services |
+| [Fluxor.QA](Fluxor.QA) | Rendering checks, UI captures and benchmarks |
 
-Build the installer:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\build-installer.ps1
-```
-
-The installer is created in:
-
-```text
-artifacts\installer
-```
-
-## Plugin Development
-
-Build a sample plugin:
-
-```powershell
-dotnet build .\Plugins\Fluxor.PluginRetroTrace\Fluxor.PluginRetroTrace.csproj -m:1 -v minimal
-```
-
-Import the produced DLL through `Import Plugin` in Fluxor.
-
-## Distribution Notes
-
-Fluxor is currently distributed through itch.io:
-
-```text
-https://dokzya.itch.io/fluxor
-```
-
-Very new unsigned builds may still trigger Windows SmartScreen, Smart App Control, or antivirus reputation warnings. Release builds should be distributed through the installer package.
-
-## Copyright
-
-Copyright (c) 2026 Dokzya_dev. All rights reserved.
-
-This repository is public for portfolio and technology-stack demonstration purposes. The source code, assets, branding, installer scripts, and plugin samples are not open-source unless a separate written license says otherwise. Copying, redistribution, resale, or reuse in another product requires explicit permission from the author.
+Copyright (c) 2026 Dokzya_dev. All rights reserved. This is a public portfolio repository, not an open-source license. See [LICENSE](LICENSE) and [Lucide credits](Fluxor.App/LICENSE).

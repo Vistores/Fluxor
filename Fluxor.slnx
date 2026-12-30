@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Fluxor.Core/Fluxor.Core.csproj" />
+  <Project Path="Fluxor.Platform/Fluxor.Platform.csproj" />
+  <Project Path="Fluxor.Rendering/Fluxor.Rendering.csproj" />
+  <Project Path="Fluxor.Effects/Fluxor.Effects.csproj" />
+  <Project Path="Fluxor.App/Fluxor.App.csproj" />
+  <Project Path="Fluxor.QA/Fluxor.QA.csproj" />
+</Solution>

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>FluxorStudio.ico</ApplicationIcon>
+    <Product>Fluxor</Product>
+    <Company>Dokzya_dev</Company>
+    <Authors>Dokzya_dev</Authors>
+    <AssemblyTitle>Fluxor</AssemblyTitle>
+    <Copyright>Copyright (c) 2026 Dokzya_dev. All rights reserved.</Copyright>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="lucide.ttf" />
+    <Resource Include="FluxorStudio.ico" />
+    <None Update="LICENSE" TargetPath="LICENSE-Lucide.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <InternalsVisibleTo Include="Fluxor.QA" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Fluxor.Rendering/Fluxor.Rendering.csproj" />
+    <ProjectReference Include="../Fluxor.Effects/Fluxor.Effects.csproj" />
+  </ItemGroup>
+</Project>

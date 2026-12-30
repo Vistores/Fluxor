@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Fluxor.Core/Fluxor.Core.csproj" />
+  </ItemGroup>
+</Project>
